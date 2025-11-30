@@ -1,0 +1,55 @@
+# Generate alphabet A–Z
+def get_alphabet():
+    return [chr(i) for i in range(65, 91)]
+
+
+# Vernam Encryption (correct XOR)
+def vernam_encrypt(plain_text, key):
+    alphabet = get_alphabet()
+    cipher = ""
+    xor_values = []   # store raw XOR values
+
+    for i in range(len(plain_text)):
+        p = alphabet.index(plain_text[i])
+        k = alphabet.index(key[i])
+
+        xor_val = p ^ k      # XOR 
+        xor_values.append(xor_val)
+
+        cipher += alphabet[xor_val % 26]
+
+    return cipher, xor_values
+
+
+# Vernam Decryption (reverse XOR using stored XOR values)
+def vernam_decrypt(xor_values, key):
+    alphabet = get_alphabet()
+    plain = ""
+
+    for i in range(len(xor_values)):
+        k = alphabet.index(key[i])
+        p = xor_values[i] ^ k      # Reverse XOR
+
+        plain += alphabet[p % 26]
+
+    return plain
+
+
+# Main Function
+def vernam_cipher_demo(plain_text, key):
+    if len(plain_text) != len(key):
+        raise ValueError("Plain text and key must be the same length.")
+
+    cipher, xor_values = vernam_encrypt(plain_text, key)
+    decrypted = vernam_decrypt(xor_values, key)
+
+    print("Plain Text :", plain_text)
+    print("Key        :", key)
+    print("Cipher     :", cipher)
+    print("Decrypted  :", decrypted)
+
+    return cipher, decrypted
+
+
+# Run the program
+vernam_cipher_demo("SANTOSH", "VERNAMC")
